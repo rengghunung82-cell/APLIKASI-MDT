@@ -1,0 +1,684 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", Georgia, serif;
+  --font-raport: "Times New Roman", "Libre Baskerville", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Islamic 8-point star geometric motif for pesantren hero & banners */
+.pesantren-pattern {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.22) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FBBF24' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M30 6L36 24L54 30L36 36L30 54L24 36L6 30L24 24Z'/%3E%3Crect x='18' y='18' width='24' height='24' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Soft warm emerald-cream canvas pattern for main workspace */
+.pesantren-canvas {
+  background-color: #EFF5F1;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
+}
+
+/* Animasi bergerak ilustrasi santri halaman awal */
+@keyframes santriFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes santriWave {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes santriTwinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes santriBlink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes santriBookBob {
+  0%, 100% {
+    transform: translate(46px, 174px) rotate(-10deg);
+  }
+  50% {
+    transform: translate(46px, 170px) rotate(-5deg);
+  }
+}
+
+@keyframes santriStep {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.4deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(1.4deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(0deg);
+  }
+}
+
+@keyframes santriMarchGlide {
+  0%, 100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes santriPathMove {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-santri-float {
+  animation: santriFloat 3.2s ease-in-out infinite;
+}
+
+.animate-santri-wave {
+  transform-box: fill-box;
+  transform-origin: 15% 85%;
+  animation: santriWave 1.8s ease-in-out infinite;
+}
+
+.animate-santri-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santriTwinkle 2.2s ease-in-out infinite;
+}
+
+.animate-santri-twinkle-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santriTwinkle 2.2s ease-in-out 1.1s infinite;
+}
+
+.animate-santri-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santriBlink 4.5s ease-in-out infinite;
+}
+
+.animate-santri-book {
+  animation: santriBookBob 3s ease-in-out infinite;
+}
+
+.animate-santri-march {
+  animation: santriMarchGlide 4.2s ease-in-out infinite;
+}
+
+.animate-santri-step-1 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: santriStep 1.25s ease-in-out 0s infinite;
+}
+
+.animate-santri-step-2 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: santriStep 1.25s ease-in-out 0.25s infinite;
+}
+
+.animate-santri-step-3 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: santriStep 1.25s ease-in-out 0.5s infinite;
+}
+
+.animate-santri-step-4 {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: santriStep 1.25s ease-in-out 0.75s infinite;
+}
+
+.animate-santri-path {
+  animation: santriPathMove 1.6s linear infinite;
+}
+
+/* ============================================================================
+   HALAMAN CETAK RAPORT RESMI (A4 PORTRAIT, SKALA TIPOGRAFI PT)
+   ============================================================================ */
+
+.raport-preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow-x: hidden;
+  border: 1px solid #d6d3d1;
+  border-radius: 12px;
+  background-color: #e7e5e4;
+  padding: 12px;
+}
+
+@media (min-width: 640px) {
+  .raport-preview-stage {
+    padding: 20px;
+  }
+}
+
+.raport-scale-wrapper {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.raport-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 12mm 14mm;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Times New Roman", "Libre Baskerville", Georgia, serif;
+  box-sizing: border-box;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  border-radius: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.raport-frame-outer {
+  border: 1.2pt solid #14532d;
+  padding: 1.5mm;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.raport-frame-inner {
+  border: 0.5pt solid #a16207;
+  padding: 4mm 5mm;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.raport-arab {
+  font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+  font-size: 1.15em;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+/* Kop Raport */
+.raport-kop {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+
+.raport-kop-logo {
+  width: 22mm;
+  height: 22mm;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.raport-kop-logo img {
+  width: 22mm;
+  height: 22mm;
+  object-fit: contain;
+}
+
+.raport-kop-text {
+  flex: 1;
+  text-align: center;
+  line-height: 1.3;
+  color: #111111;
+}
+
+.raport-kop-yayasan {
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 0.5pt;
+  margin: 0;
+}
+
+.raport-kop-judul {
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 1pt;
+  margin: 0;
+}
+
+.raport-kop-madrasah {
+  font-size: 14pt;
+  font-weight: 700;
+  margin: 0;
+}
+
+.raport-kop-wilayah,
+.raport-kop-ta {
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 0;
+}
+
+.raport-kop-alamat {
+  font-size: 9pt;
+  font-weight: 700;
+  margin: 0.5mm 0 0 0;
+}
+
+.raport-kop-divider {
+  margin-top: 2.5mm;
+  margin-bottom: 4mm;
+  border-top: 2.2pt solid #14532d;
+  height: 1mm;
+  border-bottom: 0.6pt solid #a16207;
+  box-sizing: content-box;
+}
+
+/* Identitas Santri */
+.raport-identitas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5mm 6mm;
+  border: 0.5pt solid #9ca3af;
+  padding: 2.5mm;
+  margin-bottom: 3.5mm;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.raport-id-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.raport-id-row {
+  display: flex;
+  align-items: baseline;
+  font-size: 10pt;
+  line-height: 1.35;
+  color: #111111;
+}
+
+.raport-id-label {
+  width: 32mm;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+
+.raport-id-colon {
+  width: 3mm;
+  flex-shrink: 0;
+}
+
+.raport-id-value {
+  flex: 1;
+  font-weight: 700;
+}
+
+/* Tabel Nilai */
+.raport-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: none;
+}
+
+.raport-table th,
+.raport-table td {
+  border: 0.5pt solid #111111;
+  padding: 1.6mm 2mm;
+  border-radius: 0;
+}
+
+.raport-sheet.raport-compact .raport-table th,
+.raport-sheet.raport-compact .raport-table td {
+  padding: 1mm 1.6mm;
+}
+
+.raport-sheet.raport-compact .raport-kop-divider {
+  margin-bottom: 2.5mm;
+}
+
+.raport-sheet.raport-compact .raport-identitas {
+  margin-bottom: 2.5mm;
+  padding: 2mm;
+}
+
+.raport-sheet.raport-compact .raport-ttd-space {
+  height: 16mm;
+}
+
+.raport-table thead tr {
+  background-color: #ecfdf3;
+  color: #111111;
+}
+
+.raport-table th {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.raport-table tbody td {
+  font-size: 9.5pt;
+  color: #111111;
+  vertical-align: middle;
+}
+
+.raport-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.raport-table tbody tr:nth-child(even) {
+  background-color: #f8faf9;
+}
+
+.raport-table tbody tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.raport-td-num {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.raport-td-left {
+  text-align: left;
+}
+
+.raport-td-desc {
+  text-align: left;
+  font-size: 8.5pt;
+  line-height: 1.3;
+}
+
+.raport-mapel-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.raport-nilai-angka {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.raport-below-kkm {
+  font-weight: 700;
+  text-decoration: underline dashed #111111;
+  text-underline-offset: 2pt;
+}
+
+.raport-terbilang {
+  margin-top: 0.6mm;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5mm;
+  font-size: 8pt;
+  line-height: 1.25;
+  color: #111111;
+}
+
+/* Ringkasan & Catatan */
+.raport-summary-box {
+  margin-top: 3.5mm;
+  border: 0.8pt solid #14532d;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.raport-summary-cell {
+  padding: 2mm 2mm;
+  text-align: center;
+  border-right: 0.5pt solid #9ca3af;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.raport-summary-cell:last-child {
+  border-right: none;
+}
+
+.raport-summary-label {
+  font-size: 8.5pt;
+  color: #111111;
+  margin-bottom: 0.8mm;
+}
+
+.raport-summary-num {
+  font-size: 13pt;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.raport-summary-sub {
+  font-size: 9.5pt;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+  line-height: 1.3;
+}
+
+.raport-rank-grid {
+  margin-top: 2.5mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+}
+
+.raport-rank-box {
+  border: 0.5pt solid #111111;
+  padding: 1.8mm 3mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.raport-rank-label {
+  font-size: 8.5pt;
+  color: #111111;
+}
+
+.raport-rank-val {
+  font-size: 10pt;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+}
+
+.raport-catatan-box {
+  margin-top: 2.5mm;
+  border: 0.5pt solid #111111;
+  padding: 3mm;
+  min-height: 18mm;
+  border-radius: 0;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.raport-catatan-title {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 1mm;
+}
+
+.raport-catatan-text {
+  font-size: 10pt;
+  font-style: italic;
+  line-height: 1.5;
+  color: #111111;
+  margin: 0;
+}
+
+/* Tanda Tangan */
+.raport-ttd-area {
+  margin-top: 4.5mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 10pt;
+  line-height: 1.35;
+  color: #111111;
+}
+
+.raport-ttd-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.raport-ttd-block {
+  width: 70mm;
+  text-align: center;
+}
+
+.raport-ttd-line {
+  min-height: 1.35em;
+  margin: 0;
+}
+
+.raport-ttd-jabatan {
+  font-weight: 700;
+  margin: 0;
+}
+
+.raport-ttd-space {
+  height: 20mm;
+}
+
+.raport-ttd-nama {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2pt;
+  margin: 0;
+}
+
+.raport-ttd-nip {
+  font-size: 9.5pt;
+  font-variant-numeric: tabular-nums;
+  margin: 0.5mm 0 0 0;
+}
+
+.raport-ttd-bottom {
+  margin-top: 6mm;
+  display: flex;
+  justify-content: center;
+}
+
+/* Aturan Cetak A4 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .raport-preview-stage {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .raport-scale-wrapper {
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .raport-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 12mm 14mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .raport-sheet-page:not(:last-child) {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+}
